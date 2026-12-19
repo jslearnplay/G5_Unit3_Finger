@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3: Watch Your Fingers! | 跨文化手勢互動學習</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito, Quicksand & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            ivory: '#FFFDF9',
+            sage: {
+              light: '#EBF1ED',
+              DEFAULT: '#4E7363',
+              dark: '#355246',
+            },
+            terracotta: {
+              light: '#FBF0EA',
+              DEFAULT: '#D47344',
+              dark: '#B85D30',
+            },
+            charcoal: '#2C3531',
+          },
+          fontFamily: {
+            display: ['Quicksand', 'Nunito', 'Noto Sans TC', 'sans-serif'],
+            sans: ['Nunito', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Travel-Journal Theme */
+    body {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#E3DCD0 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+      color: #2C3531;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    }
+
+    /* Smooth bilingual visibility */
+    body.mode-en .zh-text {
+      display: none !important;
+    }
+    body.mode-zh .zh-text {
+      display: block;
+    }
+    body.mode-zh span.zh-text,
+    body.mode-zh .zh-inline {
+      display: inline;
+    }
+    body.mode-en .zh-inline {
+      display: none !important;
+    }
+
+    /* 3D Flip Card Styles */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Active audio speaking pulse */
+    .is-speaking {
+      background-color: #D47344 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 4px rgba(212, 115, 68, 0.28);
+      animation: pulse-ring 1.4s infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Gentle shake feedback */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Gentle pop feedback */
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .pop {
+      animation: pop 0.35s ease-out;
+    }
+
+    /* Hide scrollbar for module tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Keyword interactive pill in reading */
+    .kw-pill {
+      display: inline-block;
+      background-color: #EBF1ED;
+      color: #355246;
+      border-bottom: 2px dashed #4E7363;
+      padding: 0 5px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .kw-pill:hover,
+    .kw-pill.active {
+      background-color: #FBF0EA;
+      color: #B85D30;
+      border-bottom-color: #D47344;
+    }
+
+    /* Soft card shadow */
+    .journal-card {
+      background: #FFFDF9;
+      border: 1px solid #EAE3D8;
+      box-shadow: 0 6px 20px rgba(53, 82, 70, 0.06);
+    }
+
+    /* Subtle hand-drawn SVG container */
+    .svg-box svg {
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="mode-zh min-h-screen flex flex-col">
+
+  <!-- ===================== STICKY GLOBAL HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E5DDD0] shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-light border border-sage/20 flex items-center justify-center shrink-0">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <path d="M16 4V17M11 10V17M21 11V17M7 15C7 21 10 27 16 27C22 27 25 21 25 15V13" stroke="#355246" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="4" r="1.5" fill="#D47344"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-sage-dark leading-tight">
+              Unit 3: Watch Your Fingers!
+            </h1>
+            <p class="text-xs text-charcoal/70 font-medium">
+              <span class="zh-inline">跨文化手勢互動學習</span>
+              <span class="en-only-sub">Cross-Cultural Gestures • Interactive Journal</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Controls: Language Toggle & TTS Speed -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Language Mode Toggle -->
+          <div class="inline-flex bg-sage-light p-1 rounded-xl border border-sage/15" role="group" aria-label="Language Mode">
+            <button id="btn-mode-en" onclick="setLanguageMode('en')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-sage-dark/70 hover:text-sage-dark">
+              Only English
+            </button>
+            <button id="btn-mode-zh" onclick="setLanguageMode('zh')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-sage-dark shadow-sm">
+              中文輔助翻譯
+            </button>
+          </div>
+
+          <!-- TTS Speed Selector -->
+          <div class="inline-flex items-center gap-1 bg-ivory border border-[#E2D9CB] px-2 py-1 rounded-xl">
+            <span class="text-xs font-bold text-sage-dark/80 px-1 flex items-center gap-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </span>
+            <button onclick="setSpeechRate(0.75)" data-rate="0.75" class="rate-btn px-2 py-1 rounded-lg text-xs font-bold text-charcoal/70 hover:bg-sage-light transition">0.75x</button>
+            <button onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-1 rounded-lg text-xs font-bold bg-sage text-white transition">1.0x</button>
+            <button onclick="setSpeechRate(1.2)" data-rate="1.2" class="rate-btn px-2 py-1 rounded-lg text-xs font-bold text-charcoal/70 hover:bg-sage-light transition">1.2x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Navigation Tabs -->
+      <nav class="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Learning Modules">
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sage text-white shadow-sm">
+          1. Vocabulary <span class="zh-inline font-medium">單字卡</span>
+        </button>
+        <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ivory border border-[#E5DDD0] text-sage-dark hover:bg-sage-light">
+          2. Reading <span class="zh-inline font-medium">課文精讀</span>
+        </button>
+        <button onclick="switchTab('skill')" id="tab-skill" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ivory border border-[#E5DDD0] text-sage-dark hover:bg-sage-light">
+          3. Reading Skill <span class="zh-inline font-medium">架構圖解</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ivory border border-[#E5DDD0] text-sage-dark hover:bg-sage-light">
+          4. Match & Quiz <span class="zh-inline font-medium">配對測驗</span>
+        </button>
+        <button onclick="switchTab('culture')" id="tab-culture" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ivory border border-[#E5DDD0] text-sage-dark hover:bg-sage-light">
+          5. Culture Corner <span class="zh-inline font-medium">文化補充</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / TTS Notice -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-sage-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ---------- MODULE 1: VOCABULARY LAB ---------- -->
+    <section id="panel-vocab" class="module-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full mb-2">Module 1</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sage-dark">
+            Vocabulary Lab <span class="zh-inline text-xl font-bold text-sage">核心單字翻翻卡</span>
+          </h2>
+          <p class="text-sm text-charcoal/75 mt-1">
+            Tap any card to flip between the word and its full definition & example sentence.
+            <span class="zh-text text-sage-dark font-medium mt-0.5">點擊卡片即可翻面查看英文定義與例句，點擊喇叭圖示可朗讀（不會觸發翻面）。</span>
+          </p>
+        </div>
+        <div class="text-xs font-bold bg-white border border-[#E5DDD0] px-3 py-1.5 rounded-xl text-sage-dark self-start sm:self-auto">
+          6 Key Words
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ---------- MODULE 2: INTERACTIVE READING ---------- -->
+    <section id="panel-reading" class="module-panel hidden space-y-6">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full mb-2">Module 2</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-sage-dark">
+          Interactive Reading <span class="zh-inline text-xl font-bold text-sage">課文分段精讀與點讀</span>
+        </h2>
+        <p class="text-sm text-charcoal/75 mt-1">
+          Tap the highlighted words to see notes and definitions. Use the speaker button on each paragraph to listen.
+          <span class="zh-text text-sage-dark font-medium mt-0.5">點擊螢光標示的重點單字即可查看字義與課本筆記，並可逐段聆聽朗讀。</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Paragraphs A, B, C -->
+        <div class="lg:col-span-2 space-y-5" id="reading-paragraphs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Text Talk Panel -->
+        <aside class="journal-card rounded-2xl p-5 lg:sticky lg:top-36 space-y-4">
+          <div class="flex items-center gap-2 border-b border-[#EAE3D8] pb-3">
+            <span class="w-8 h-8 rounded-lg bg-terracotta-light text-terracotta flex items-center justify-center font-bold">?</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-sage-dark">Text Talk</h3>
+              <p class="zh-text text-xs text-charcoal/70">課文理解問答（點擊展開答案）</p>
+            </div>
+          </div>
+          <div id="text-talk-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------- MODULE 3: READING SKILL ---------- -->
+    <section id="panel-skill" class="module-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full mb-2">Module 3</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-sage-dark">
+            Reading Skill: Main Idea & Details
+            <span class="zh-inline text-xl font-bold text-sage">互動架構圖解</span>
+          </h2>
+          <p class="text-sm text-charcoal/75 mt-1">
+            Tap a gesture card first, then tap the correct category box to sort it.
+            <span class="zh-text text-sage-dark font-medium mt-0.5">先點選下方的國家手勢卡片，再點擊上方對應的分類框（Bad Meaning 或 Interesting Meaning）。</span>
+          </p>
+        </div>
+        <button onclick="resetSkillSorter()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white border border-sage/30 text-sage-dark text-sm font-bold hover:bg-sage-light transition">
+          Reset <span class="zh-inline">重置</span>
+        </button>
+      </div>
+
+      <!-- Topic -> Main Idea Visual Flow -->
+      <div class="journal-card rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="px-5 py-2 rounded-full bg-sage text-white font-display font-bold text-sm sm:text-base shadow-sm">
+            Topic: Culture & Gestures
+            <span class="zh-text text-xs font-normal text-sage-light">主題：文化與手勢</span>
+          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E7363" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 4v14m0 0l-5-5m5 5l5-5"/>
+          </svg>
+          <div class="w-full max-w-2xl bg-terracotta-light border-2 border-terracotta/30 rounded-2xl px-5 py-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Main Idea</p>
+            <p class="font-display font-bold text-base sm:text-lg text-charcoal">
+              The same gesture can mean different things in different countries.
+            </p>
+            <p class="zh-text text-sm text-charcoal/80 mt-1">
+              相同的手勢在不同的國家可能有不同的含義。
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Drop Zones -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <!-- Bad Meaning Box -->
+          <div id="zone-bad" onclick="assignToZone('bad')" class="cursor-pointer rounded-2xl border-2 border-dashed border-[#D47344]/60 bg-[#FBF6F2] p-5 min-h-[180px] transition-all hover:border-terracotta hover:bg-terracotta-light/60 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-display font-bold text-lg text-terracotta-dark">Bad Meaning</h3>
+                <p class="zh-text text-xs text-charcoal/70 font-medium">不好的含義</p>
+              </div>
+              <span class="text-xs font-bold bg-white text-terracotta px-2.5 py-1 rounded-full border border-terracotta/20">1 card</span>
+            </div>
+            <div id="zone-bad-items" class="space-y-2.5 flex-1"></div>
+          </div>
+
+          <!-- Interesting Meaning Box -->
+          <div id="zone-interesting" onclick="assignToZone('interesting')" class="cursor-pointer rounded-2xl border-2 border-dashed border-sage/60 bg-sage-light/50 p-5 min-h-[180px] transition-all hover:border-sage hover:bg-sage-light flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-display font-bold text-lg text-sage-dark">Interesting Meaning</h3>
+                <p class="zh-text text-xs text-charcoal/70 font-medium">有趣的含義</p>
+              </div>
+              <span class="text-xs font-bold bg-white text-sage-dark px-2.5 py-1 rounded-full border border-sage/20">2 cards</span>
+            </div>
+            <div id="zone-interesting-items" class="space-y-2.5 flex-1"></div>
+          </div>
+        </div>
+
+        <!-- Status feedback -->
+        <div id="skill-feedback" class="text-center text-sm font-bold min-h-[24px] text-sage-dark"></div>
+
+        <!-- Card Pool -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-3 text-center">
+            Details Pool <span class="zh-inline">（點選一張卡片進行分類）</span>
+          </p>
+          <div id="skill-pool" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MODULE 4: WORD & GESTURE MATCH ---------- -->
+    <section id="panel-quiz" class="module-panel hidden space-y-8">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full mb-2">Module 4</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-sage-dark">
+          Word & Gesture Match <span class="zh-inline text-xl font-bold text-sage">字義配對與情境小測驗</span>
+        </h2>
+      </div>
+
+      <!-- Part 1: Matching -->
+      <div class="journal-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE3D8] pb-3">
+          <div>
+            <h3 class="font-display font-bold text-xl text-sage-dark">
+              Part 1: Key Words to Learn <span class="zh-inline text-base font-bold text-sage">單字定義配對</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-charcoal/70 mt-0.5">
+              Click a word on the left, then click its matching definition on the right.
+              <span class="zh-text text-sage-dark">先點左邊單字，再點右邊正確的英文定義。</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="match-progress" class="text-sm font-bold bg-sage-light text-sage-dark px-3 py-1.5 rounded-xl">0 / 6</span>
+            <button onclick="resetMatcher()" class="px-3 py-1.5 rounded-xl bg-white border border-sage/30 text-xs sm:text-sm font-bold text-sage-dark hover:bg-sage-light">
+              Reset <span class="zh-inline">重置</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div id="match-words" class="space-y-2.5"></div>
+          <div id="match-defs" class="space-y-2.5"></div>
+        </div>
+        <div id="match-feedback" class="text-center text-sm font-bold min-h-[22px]"></div>
+      </div>
+
+      <!-- Part 2: Mini-Quiz -->
+      <div class="journal-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE3D8] pb-3">
+          <div>
+            <h3 class="font-display font-bold text-xl text-sage-dark">
+              Part 2: Culture & Reading Mini-Quiz <span class="zh-inline text-base font-bold text-sage">情境小測驗</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-charcoal/70 mt-0.5">
+              Choose the best answer for each question.
+              <span class="zh-text text-sage-dark">選出最適合的答案，作答後立即顯示解析。</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-score" class="text-sm font-bold bg-terracotta-light text-terracotta-dark px-3 py-1.5 rounded-xl">Score: 0 / 4</span>
+            <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl bg-white border border-sage/30 text-xs sm:text-sm font-bold text-sage-dark hover:bg-sage-light">
+              Retry <span class="zh-inline">重試</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- MODULE 5: CULTURE CORNER ---------- -->
+    <section id="panel-culture" class="module-panel hidden space-y-6">
+      <div>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-light px-2.5 py-1 rounded-full mb-2">Module 5</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-sage-dark">
+          Culture Corner <span class="zh-inline text-xl font-bold text-sage">旅遊手札小補充</span>
+        </h2>
+        <p class="text-sm text-charcoal/75 mt-1">
+          Bonus notes inspired by your textbook annotations. Tap each postcard to read more!
+          <span class="zh-text text-sage-dark font-medium mt-0.5">整理自課本上的手寫筆記補充，點擊每張明信片卡片即可展開更多內容。</span>
+        </p>
+      </div>
+
+      <div id="culture-cards" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Keyword Tooltip Modal -->
+  <div id="kw-modal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="closeKwModal(event)">
+    <div class="bg-[#FFFDF9] border border-[#E5DDD0] rounded-2xl max-w-sm w-full p-5 shadow-xl relative pop" onclick="event.stopPropagation()">
+      <button onclick="hideKwModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-sage-light text-sage-dark font-bold hover:bg-sage hover:text-white transition">✕</button>
+      <span id="kw-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-terracotta-light text-terracotta px-2.5 py-0.5 rounded-full mb-2">Keyword Note</span>
+      <h4 id="kw-title" class="font-display text-2xl font-bold text-sage-dark"></h4>
+      <p id="kw-zh" class="zh-text text-base font-bold text-terracotta-dark mt-1"></p>
+      <p id="kw-en" class="text-sm text-charcoal/90 mt-2 leading-relaxed"></p>
+      <p id="kw-note" class="mt-3 text-xs bg-sage-light text-sage-dark px-3 py-2 rounded-xl font-semibold"></p>
+      <div class="mt-4 flex justify-end">
+        <button id="kw-speak-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sage text-white text-xs font-bold hover:bg-sage-dark transition">
+          🔊 Listen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#E5DDD0] bg-[#FFFDF9]/80 py-4 px-4 text-center text-xs text-charcoal/60 mt-8">
+    Unit 3: Watch Your Fingers! • Interactive Travel-Journal English Study Guide
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. INLINE HAND-DRAWN STYLE SVG ILLUSTRATIONS (Uniform #355246 pencil ink)
+    // =========================================================================
+    const SVGS = {
+      beckon: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Palm & wrist -->
+          <path d="M20 56C20 46 30 42 42 42H55C62 42 66 47 64 54C62 60 54 64 42 64H28C22 64 20 60 20 56Z" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Curling beckoning forefinger -->
+          <path d="M48 42C56 36 68 30 70 22C71 17 65 15 62 20C60 24 58 29 52 33" fill="#FBF0EA" stroke="#355246" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Motion curve arrows -->
+          <path d="M76 22C80 28 79 36 74 41" stroke="#D47344" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+          <path d="M73 36L74 42L80 40" stroke="#D47344" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36 48H48M36 55H46" stroke="#355246" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+      forefinger: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Hand base -->
+          <path d="M35 68V48C35 44 39 42 43 42H56C63 42 68 47 68 54V60C68 68 62 74 52 74H43C38 74 35 71 35 68Z" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Pointing forefinger highlighted -->
+          <path d="M43 44V19C43 15 51 15 51 19V44" fill="#FBF0EA" stroke="#355246" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Curled fingers -->
+          <path d="M51 46C51 43 57 43 57 47V53M57 48C57 45 63 45 63 49V55" stroke="#355246" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Highlight sparkle -->
+          <path d="M47 9V12M36 15L39 17M58 15L55 17" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+      mad: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#FBF0EA"/>
+          <!-- Face -->
+          <circle cx="50" cy="48" r="24" fill="#FFFDF9" stroke="#355246" stroke-width="2.4"/>
+          <!-- Angry eyebrows -->
+          <path d="M36 39L46 44M64 39L54 44" stroke="#355246" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="42" cy="48" r="2.2" fill="#355246"/>
+          <circle cx="58" cy="48" r="2.2" fill="#355246"/>
+          <!-- Frown -->
+          <path d="M41 61C44 56 56 56 59 61" stroke="#355246" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Steam puffs -->
+          <path d="M23 30C20 26 24 22 28 24M77 30C80 26 76 22 72 24" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M68 18L73 14M66 22L72 22" stroke="#D47344" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+      confused: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Face -->
+          <circle cx="50" cy="49" r="23" fill="#FFFDF9" stroke="#355246" stroke-width="2.4"/>
+          <!-- Uneven eyebrows -->
+          <path d="M36 42C39 38 43 39 45 41" stroke="#355246" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M55 43H63" stroke="#355246" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="42" cy="48" r="2.2" fill="#355246"/>
+          <circle cx="58" cy="48" r="2.2" fill="#355246"/>
+          <!-- Wavy mouth -->
+          <path d="M41 60C44 57 47 62 50 59C53 56 56 61 59 58" stroke="#355246" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Question marks -->
+          <path d="M74 22C74 18 81 18 81 22C81 25 77 26 77 29" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="77" cy="33" r="1.4" fill="#D47344"/>
+          <path d="M21 28C21 25 26 25 26 28C26 30 23 31 23 33" stroke="#4E7363" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="36" r="1.2" fill="#4E7363"/>
+        </svg>`,
+      gesture: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Thumbs up hand -->
+          <path d="M36 44V68C36 70 38 72 40 72H56C63 72 67 66 67 59V48C67 44 63 42 59 42H52L54 27C54 22 47 21 45 26L41 42H36Z" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M30 43H36V71H30C28 71 27 70 27 68V46C27 44 28 43 30 43Z" fill="#FBF0EA" stroke="#355246" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Radiance lines -->
+          <path d="M51 12V16M62 18L59 21M39 18L42 21" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+      rude: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#FBF0EA"/>
+          <!-- Smirking / laughing rudely face -->
+          <circle cx="46" cy="48" r="22" fill="#FFFDF9" stroke="#355246" stroke-width="2.4"/>
+          <path d="M35 42L41 45L35 48" stroke="#355246" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 42L51 45L57 48" stroke="#355246" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M38 56C41 62 51 62 54 56H38Z" fill="#FBF0EA" stroke="#355246" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Pointing finger laughing -->
+          <path d="M68 58H83M68 58V52H75" stroke="#D47344" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="64" y="28" fill="#D47344" font-size="11" font-weight="800" font-family="Nunito">HA!</text>
+        </svg>`,
+      crossedFingers: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Palm base -->
+          <path d="M36 72V50C36 45 41 42 47 42H55C62 42 66 47 66 54V64C66 70 61 74 54 74H42C38 74 36 73 36 72Z" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Crossed index & middle fingers -->
+          <path d="M46 44L56 19C58 15 64 18 62 22L53 45" fill="#FBF0EA" stroke="#355246" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M55 44L44 19C42 15 36 18 38 22L47 45" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Sparkles -->
+          <path d="M50 8V12M28 24L32 26M72 24L68 26" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+      armsX: `
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none">
+          <circle cx="50" cy="45" r="38" fill="#EBF1ED"/>
+          <!-- Head -->
+          <circle cx="50" cy="24" r="10" fill="#FFFDF9" stroke="#355246" stroke-width="2.4"/>
+          <path d="M46 23H47M53 23H54M47 28H53" stroke="#355246" stroke-width="2" stroke-linecap="round"/>
+          <!-- Shoulders & torso -->
+          <path d="M32 72V44C32 39 38 36 50 36C62 36 68 39 68 44V72" fill="#FFFDF9" stroke="#355246" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Arms crossed in big X -->
+          <path d="M29 66L69 40" stroke="#D47344" stroke-width="6" stroke-linecap="round"/>
+          <path d="M71 66L31 40" stroke="#355246" stroke-width="6" stroke-linecap="round"/>
+          <path d="M29 66L69 40" stroke="#FFFDF9" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+        </svg>`,
+      islands: `
+        <svg width="96" height="72" viewBox="0 0 100 72" fill="none">
+          <ellipse cx="50" cy="48" rx="38" ry="16" fill="#EBF1ED"/>
+          <path d="M26 48C30 34 42 32 50 42C56 34 68 34 74 48Z" fill="#FFFDF9" stroke="#355246" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M52 24V38M52 24C46 20 42 22 40 26M52 24C58 20 62 22 64 26" stroke="#D47344" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 56C26 53 32 53 38 56M48 58C54 55 60 55 66 58M72 54C77 52 82 52 86 54" stroke="#4E7363" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+    };
+
+    // =========================================================================
+    // 2. DATA (EXACT TEXTBOOK CONTENT & BILINGUAL TRANSLATIONS)
+    // =========================================================================
+    const VOCAB_DATA = [
+      {
+        id: 'beckon',
+        word: 'beckon',
+        pos: 'v.',
+        zh: '招手示意',
+        enDef: 'to wave hands to',
+        note: 'wave hands to',
+        example: 'I beckon to my friend to come over.',
+        exampleZh: '我向朋友招手要她過來。',
+        svg: SVGS.beckon,
+      },
+      {
+        id: 'forefinger',
+        word: 'forefinger',
+        pos: 'n.',
+        zh: '食指',
+        enDef: 'the first finger next to the thumb',
+        note: 'index finger',
+        example: 'She presses the button with her forefinger.',
+        exampleZh: '她用食指按下按鈕。',
+        svg: SVGS.forefinger,
+      },
+      {
+        id: 'mad',
+        word: 'mad',
+        pos: 'adj.',
+        zh: '生氣的',
+        enDef: 'angry',
+        note: 'furious',
+        example: 'My friend was mad at me because I shared her secret.',
+        exampleZh: '我的朋友很生我的氣，因為我說出了她的秘密。',
+        svg: SVGS.mad,
+      },
+      {
+        id: 'confused',
+        word: 'confused',
+        pos: 'adj.',
+        zh: '困惑的；搞不清楚的',
+        enDef: 'feeling uncertain about something',
+        note: '',
+        example: 'I felt confused because the two maps showed different roads.',
+        exampleZh: '我感到很困惑，因為這兩張地圖顯示了不同的路。',
+        svg: SVGS.confused,
+      },
+      {
+        id: 'gesture',
+        word: 'gesture',
+        pos: 'n.',
+        zh: '手勢；動作',
+        enDef: 'body language that shows feeling or thought',
+        note: '',
+        example: "A thumbs-up is a gesture that can mean 'Good job!'.",
+        exampleZh: '比讚是一個可以表示「做得好！」的手勢。',
+        svg: SVGS.gesture,
+      },
+      {
+        id: 'rude',
+        word: 'rude',
+        pos: 'adj.',
+        zh: '沒禮貌的',
+        enDef: 'not polite',
+        note: '',
+        example: 'It is rude to laugh at someone who makes a mistake.',
+        exampleZh: '嘲笑犯錯的人是沒禮貌的。',
+        svg: SVGS.rude,
+      },
+    ];
+
+    const KEYWORDS_MAP = {
+      'the Philippines': {
+        title: 'the Philippines',
+        zh: '菲律賓',
+        en: 'An island country in Southeast Asia.',
+        note: '📝 Textbook note: 7,641 islands!',
+      },
+      'However': {
+        title: 'However',
+        zh: '然而；可是',
+        en: 'Used to introduce a contrasting idea or situation.',
+        note: '📝 Synonym note: But',
+      },
+      'beckoned': {
+        title: 'beckoned',
+        zh: '招手示意（過去式）',
+        en: 'To move your hand or head to tell someone to come closer.',
+        note: '📝 Synonym note: wave hands to',
+      },
+      'forefinger': {
+        title: 'forefinger',
+        zh: '食指',
+        en: 'The first finger next to the thumb.',
+        note: '📝 Synonym note: index finger',
+      },
+      'approached': {
+        title: 'approached',
+        zh: '靠近；走近（過去式）',
+        en: 'To move closer to someone or something.',
+        note: '📝 Synonym note: come closer',
+      },
+      'mad': {
+        title: 'mad',
+        zh: '生氣的',
+        en: 'Very angry or upset.',
+        note: '📝 Synonym note: furious',
+      },
+      'confused': {
+        title: 'confused',
+        zh: '困惑的；搞不清楚的',
+        en: 'Feeling uncertain or unable to understand something clearly.',
+        note: 'Key Vocabulary Word',
+      },
+      'gesture': {
+        title: 'gesture',
+        zh: '手勢；動作',
+        en: 'Body language that shows a feeling or thought.',
+        note: 'Key Vocabulary Word',
+      },
+      'rude': {
+        title: 'rude',
+        zh: '沒禮貌的',
+        en: 'Not polite; showing a lack of respect.',
+        note: 'Key Vocabulary Word',
+      },
+      'it': {
+        title: 'it',
+        zh: '它（指代詞）',
+        en: 'Refers to the Korean gesture of crossing arms in an X to mean "No."',
+        note: '🔎 Pronoun Reference: crossing arms in an X ("No")',
+      },
+    };
+
+    const READING_DATA = [
+      {
+        label: 'A',
+        raw: "When I went to the Philippines, I went shopping with my friend. I wanted to show her something. However, she was far away and the store was loud. I did not want to shout, so I beckoned to her with my forefinger. In America, that means 'Come here.' However, my friend looked surprised. Then, an old man approached me. He saw what I did and was really mad.",
+        html: "When I went to [the Philippines], I went shopping with my friend. I wanted to show her something. [However], she was far away and the store was loud. I did not want to shout, so I [beckoned] to her with my [forefinger]. In America, that means 'Come here.' However, my friend looked surprised. Then, an old man [approached] me. He saw what I did and was really [mad].",
+        zh: '當我去菲律賓的時候，我和朋友去逛街。我想給她看一樣東西。然而，她離得很遠，而且店裡很吵。我不想大喊大叫，所以我用食指向她招手。在美國，那代表「過來這裡」。然而，我的朋友看起來很驚訝。接著，一位老先生走近我。他看到我做的動作，非常生氣。',
+      },
+      {
+        label: 'B',
+        raw: 'I was confused and scared. My friend talked to him. In the end he laughed. Later, she told me what was wrong. In the Philippines, that gesture is used when someone is calling a dog. That is why the old man thought I was being rude to my friend. This taught me that some gestures have bad meanings in other countries.',
+        html: 'I was [confused] and scared. My friend talked to him. In the end he laughed. Later, she told me what was wrong. In the Philippines, that [gesture] is used when someone is calling a dog. That is why the old man thought I was being [rude] to my friend. This taught me that some gestures have bad meanings in other countries.',
+        zh: '我既困惑又害怕。我的朋友跟他說了話。最後他笑了。後來，她告訴我哪裡不對勁。在菲律賓，那個手勢是用來叫狗的。這就是為什麼那位老先生以為我對朋友很沒禮貌。這教會了我，有些手勢在其他國家有不好的含義。',
+      },
+      {
+        label: 'C',
+        raw: "There are also some gestures that have interesting meanings in other countries. For example, Americans cross their fingers when they are hoping for something. Koreans cross their arms in an X when they mean 'No.' When I first saw this gesture, I was confused. Now I have learned that gesture from my Korean friend, and I have started to use it too!",
+        html: "There are also some gestures that have interesting meanings in other countries. For example, Americans cross their fingers when they are hoping for something. Koreans cross their arms in an X when they mean 'No.' When I first saw this gesture, I was confused. Now I have learned that gesture from my Korean friend, and I have started to use [it] too!",
+        zh: '也有一些手勢在其他國家有著有趣的含義。例如，美國人在期待或祈禱某件事時會交叉手指。韓國人在表示「不」的時候會將雙臂交叉成 X 形。當我第一次看到這個手勢時，我很困惑。現在我從我的韓國朋友那裡學會了那個手勢，我也開始使用它了！',
+      },
+    ];
+
+    const TEXT_TALK_DATA = [
+      {
+        id: 'A',
+        q: 'What is the writer talking about?',
+        qZh: '作者在談論什麼？',
+        a: 'The writer is talking about how gestures have different (bad or interesting) meanings in different countries.',
+        aZh: '作者在談論手勢在不同的國家有不同的（不好的或有趣的）含義。',
+      },
+      {
+        id: 'B',
+        q: 'What was the meaning of the gesture which the writer used in the Philippines?',
+        qZh: '作者在菲律賓使用的那個手勢是什麼意思？',
+        a: 'In the Philippines, beckoning with the forefinger is used when someone is calling a dog.',
+        aZh: '在菲律賓，用食指招手是用來叫狗的手勢。',
+      },
+      {
+        id: 'C',
+        q: "Which gesture do Americans use when they are hoping for something? What does crossing one's arms in an X mean in Korea?",
+        qZh: '美國人期待某事時會用什麼手勢？雙臂交叉成 X 形在韓國代表什麼意思？',
+        a: 'Americans cross their fingers when hoping for something. In Korea, crossing one\'s arms in an X means "No."',
+        aZh: '美國人在期待某件事時會交叉手指。在韓國，雙臂交叉成 X 形代表「不」。',
+      },
+    ];
+
+    const SKILL_ITEMS = [
+      {
+        id: 'ph',
+        country: '🇵🇭 Philippines',
+        countryZh: '菲律賓',
+        title: 'Beckoning with a forefinger',
+        desc: 'calling a dog',
+        descZh: '用食指招手（用來叫狗）',
+        answer: 'bad',
+        svg: SVGS.beckon,
+      },
+      {
+        id: 'us',
+        country: '🇺🇸 America',
+        countryZh: '美國',
+        title: 'Crossing fingers',
+        desc: 'hoping for something',
+        descZh: '交叉手指（期待或祈禱好運）',
+        answer: 'interesting',
+        svg: SVGS.crossedFingers,
+      },
+      {
+        id: 'kr',
+        country: '🇰🇷 Korea',
+        countryZh: '韓國',
+        title: 'Crossing arms in an X',
+        desc: 'meaning "No"',
+        descZh: '雙臂交叉成 X（代表「不」）',
+        answer: 'interesting',
+        svg: SVGS.armsX,
+      },
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        svg: SVGS.beckon,
+        q: 'In the Philippines, what does this gesture mean?',
+        qZh: '在菲律賓，這個手勢代表什麼意思？',
+        options: [
+          { text: 'Calling a dog', zh: '叫狗過來', correct: true },
+          { text: 'Good luck', zh: '祝好運', correct: false },
+          { text: 'Saying "No"', zh: '表示「不」', correct: false },
+        ],
+        explain: 'In the Philippines, beckoning with the forefinger is used when calling a dog, so it is considered rude.',
+        explainZh: '在菲律賓，用食指招手是用來叫狗的，所以對人做這個動作會被視為沒禮貌。',
+      },
+      {
+        id: 2,
+        svg: SVGS.crossedFingers,
+        q: 'When do Americans cross their fingers?',
+        qZh: '美國人什麼時候會交叉手指？',
+        options: [
+          { text: 'When they are hoping for something', zh: '當他們期待或祈禱某件事時', correct: true },
+          { text: 'When they are mad', zh: '當他們生氣的時候', correct: false },
+          { text: 'When calling a friend', zh: '當他們呼喚朋友時', correct: false },
+        ],
+        explain: 'Paragraph C states: "Americans cross their fingers when they are hoping for something."',
+        explainZh: 'C 段提到：美國人在期待某件事時會交叉手指。',
+      },
+      {
+        id: 3,
+        svg: SVGS.armsX,
+        q: 'In Korea, what does crossing your arms in an X mean?',
+        qZh: '在韓國，將雙臂交叉成 X 形代表什麼意思？',
+        options: [
+          { text: '"No"', zh: '「不」', correct: true },
+          { text: '"Come here"', zh: '「過來這裡」', correct: false },
+          { text: '"Good job!"', zh: '「做得好！」', correct: false },
+        ],
+        explain: 'In Korea, crossing your arms in an X means "No."',
+        explainZh: '在韓國，雙臂交叉成 X 形代表「不」。',
+      },
+      {
+        id: 4,
+        svg: null,
+        q: 'In Paragraph C, what does the word "it" in "I have started to use it too!" refer to?',
+        qZh: '在 C 段中，"I have started to use it too!" 這句裡的 "it" 指的是什麼？',
+        options: [
+          { text: 'Crossing arms in an X', zh: '雙臂交叉成 X 形', correct: true },
+          { text: 'Crossing fingers', zh: '交叉手指', correct: false },
+          { text: 'Beckoning with a forefinger', zh: '用食指招手', correct: false },
+        ],
+        explain: 'The sentence right before says: "Now I have learned that gesture from my Korean friend..." — referring to crossing arms in an X.',
+        explainZh: '前一句提到「我從韓國朋友那裡學會了那個手勢」，也就是雙臂交叉成 X 形。',
+      },
+    ];
+
+    const CULTURE_DATA = [
+      {
+        badge: 'Geography Note',
+        title: 'The Philippines: 7,641 Islands',
+        titleZh: '菲律賓：7,641 座島嶼的國度',
+        svg: SVGS.islands,
+        note: '📝 "The Philippines island 7641"',
+        body: 'The Philippines is an archipelago in Southeast Asia made up of more than 7,641 islands! With so many diverse communities and traditions, paying attention to local manners and gestures is especially helpful when visiting.',
+        bodyZh: '菲律賓是位於東南亞的群島國家，由超過 7,641 座島嶼組成！在多元文化與豐富傳統並存的地方旅遊時，特別留意當地的禮儀與手勢會非常有幫助。',
+      },
+      {
+        badge: 'Everyday Expression',
+        title: 'Cross My Fingers and Hope!',
+        titleZh: '交叉手指，祈禱好運！',
+        svg: SVGS.crossedFingers,
+        note: '📝 "I cross my fingers and hope."',
+        body: 'In the US and many English-speaking countries, people literally cross their middle finger over their forefinger — or simply say "Fingers crossed!" — to wish for good luck.',
+        bodyZh: '在美國與許多英語系國家，人們會把中指交叉疊在食指上，或直接說「Fingers crossed!」，用來表達期待好運與祈禱順利。',
+        dialogue: 'A: "I have an English test tomorrow!"\nB: "I\'ll cross my fingers for you!"',
+      },
+      {
+        badge: 'Cultural Mindset',
+        title: 'Turning Confusion into Learning',
+        titleZh: '把困惑化為跨文化學習',
+        svg: SVGS.armsX,
+        note: '💡 Paragraph C Reflection',
+        body: 'At first, the writer felt confused by Korea\'s X-arms gesture. Instead of giving up or laughing, the writer learned from a Korean friend and even started using it too!',
+        bodyZh: '作者一開始看到韓國的雙臂比 X 手勢時感到非常困惑。但她沒有嘲笑或放棄理解，而是向韓國朋友請教並學會了使用它，這是最棒的跨文化態度！',
+      },
+    ];
+
+    // =========================================================================
+    // 3. STATE & GLOBAL CONTROLS (LANGUAGE TOGGLE & TTS)
+    // =========================================================================
+    let speechRate = 1.0;
+    let activeSpeakBtn = null;
+
+    function setLanguageMode(mode) {
+      const body = document.body;
+      const btnEn = document.getElementById('btn-mode-en');
+      const btnZh = document.getElementById('btn-mode-zh');
+      if (mode === 'en') {
+        body.classList.remove('mode-zh');
+        body.classList.add('mode-en');
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-sage-dark shadow-sm';
+        btnZh.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-sage-dark/70 hover:text-sage-dark';
+      } else {
+        body.classList.remove('mode-en');
+        body.classList.add('mode-zh');
+        btnZh.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-sage-dark shadow-sm';
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-sage-dark/70 hover:text-sage-dark';
+      }
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        if (parseFloat(btn.dataset.rate) === rate) {
+          btn.className = 'rate-btn px-2 py-1 rounded-lg text-xs font-bold bg-sage text-white transition';
+        } else {
+          btn.className = 'rate-btn px-2 py-1 rounded-lg text-xs font-bold text-charcoal/70 hover:bg-sage-light transition';
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function speakText(text, btnEl, event) {
+      if (event) event.stopPropagation();
+      if (!('speechSynthesis' in window)) {
+        showToast('Your browser does not support text-to-speech.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('is-speaking');
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = speechRate;
+      if (btnEl) {
+        activeSpeakBtn = btnEl;
+        btnEl.classList.add('is-speaking');
+      }
+      utter.onend = () => {
+        if (btnEl) btnEl.classList.remove('is-speaking');
+        activeSpeakBtn = null;
+      };
+      utter.onerror = () => {
+        if (btnEl) btnEl.classList.remove('is-speaking');
+        activeSpeakBtn = null;
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-ivory border border-[#E5DDD0] text-sage-dark hover:bg-sage-light';
+      });
+      document.getElementById(`tab-${tabId}`).className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sage text-white shadow-sm';
+    }
+
+    // =========================================================================
+    // 4. MODULE 1: VOCABULARY FLIP CARDS
+    // =========================================================================
+    function renderVocab() {
+      const grid = document.getElementById('vocab-grid');
+      grid.innerHTML = VOCAB_DATA.map((item, idx) => `
+        <div class="flip-card h-[290px]" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front journal-card p-5 flex flex-col justify-between">
+              <div class="flex items-start justify-between">
+                <span class="text-xs font-bold bg-sage-light text-sage-dark px-2.5 py-1 rounded-full">${item.pos}</span>
+                <button onclick="speakText('${item.word}', this, event)" aria-label="Listen to ${item.word}" class="w-9 h-9 rounded-full bg-sage-light text-sage-dark hover:bg-sage hover:text-white transition flex items-center justify-center shadow-sm">
+                  🔊
+                </button>
+              </div>
+              <div class="svg-box my-1">${item.svg}</div>
+              <div class="text-center">
+                <h3 class="font-display text-2xl font-bold text-sage-dark">${item.word}</h3>
+                <p class="zh-text text-sm font-bold text-terracotta-dark mt-1">${item.zh}</p>
+                <p class="text-[11px] text-charcoal/50 mt-2">Tap to flip ↻</p>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-[#FFFDF9] border-2 border-sage/30 shadow-md p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 border-b border-[#EAE3D8] pb-2">
+                <div>
+                  <span class="font-display font-bold text-lg text-sage-dark">${item.word}</span>
+                  <span class="text-xs text-charcoal/60 ml-1">${item.pos}</span>
+                </div>
+                <button onclick="speakText('${item.word}', this, event)" class="w-8 h-8 rounded-full bg-sage-light text-sage-dark hover:bg-sage hover:text-white transition flex items-center justify-center">🔊</button>
+              </div>
+              <div class="space-y-2 text-sm flex-1 pt-2 overflow-y-auto">
+                <p class="zh-text font-bold text-terracotta-dark text-base">${item.zh}</p>
+                <p class="text-charcoal/90"><strong class="text-sage-dark">Def:</strong> ${item.enDef}</p>
+                ${item.note ? `<p class="text-xs inline-block bg-terracotta-light text-terracotta-dark font-bold px-2.5 py-1 rounded-lg">📝 Synonym: ${item.note}</p>` : ''}
+                <div class="bg-sage-light/70 rounded-xl p-2.5 mt-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-xs sm:text-sm text-charcoal font-medium leading-snug">${item.example}</p>
+                    <button onclick="speakText('${item.example.replace(/'/g, "\\'")}', this, event)" class="shrink-0 w-7 h-7 rounded-full bg-white text-sage-dark hover:bg-sage hover:text-white transition flex items-center justify-center text-xs shadow-sm">🔊</button>
+                  </div>
+                  <p class="zh-text text-xs text-sage-dark mt-1">${item.exampleZh}</p>
+                </div>
+              </div>
+              <p class="text-[11px] text-center text-charcoal/45 pt-1">Tap to flip back ↺</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. MODULE 2: INTERACTIVE READING & TEXT TALK
+    // =========================================================================
+    function formatReadingHTML(str) {
+      return str.replace(/\[([^\]]+)\]/g, (match, key) => {
+        return `<span class="kw-pill" onclick="openKwModal('${key}', event)">${key}</span>`;
+      });
+    }
+
+    function renderReading() {
+      const container = document.getElementById('reading-paragraphs');
+      container.innerHTML = READING_DATA.map((p) => `
+        <article class="journal-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#EAE3D8] pb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-sage text-white font-display font-bold flex items-center justify-center">${p.label}</span>
+              <h3 class="font-display font-bold text-sage-dark">Paragraph ${p.label}</h3>
+            </div>
+            <button onclick="speakText(\`${p.raw.replace(/"/g, '&quot;')}\`, this, event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sage-light text-sage-dark hover:bg-sage hover:text-white text-xs font-bold transition">
+              🔊 Read Aloud
+            </button>
+          </div>
+          <p class="text-base sm:text-[17px] leading-8 text-charcoal font-medium">
+            ${formatReadingHTML(p.html)}
+          </p>
+          <p class="zh-text text-sm leading-7 text-sage-dark bg-sage-light/60 rounded-xl p-3 border border-sage/10">
+            ${p.zh}
+          </p>
+        </article>
+      `).join('');
+
+      const ttList = document.getElementById('text-talk-list');
+      ttList.innerHTML = TEXT_TALK_DATA.map((item) => `
+        <div class="border border-[#E5DDD0] rounded-xl overflow-hidden bg-white">
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full text-left p-3.5 hover:bg-sage-light/50 transition flex items-start gap-2.5">
+            <span class="shrink-0 w-6 h-6 rounded-md bg-sage-light text-sage-dark font-bold text-xs flex items-center justify-center mt-0.5">${item.id}</span>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-charcoal leading-snug">${item.q}</p>
+              <p class="zh-text text-xs text-sage-dark mt-1">${item.qZh}</p>
+            </div>
+            <span class="text-xs text-sage">▾</span>
+          </button>
+          <div class="hidden border-t border-[#EAE3D8] bg-[#FAF6F0] p-3.5 text-sm space-y-1">
+            <p class="text-xs font-bold text-terracotta uppercase">Sample Answer</p>
+            <p class="text-charcoal font-medium">${item.a}</p>
+            <p class="zh-text text-xs text-sage-dark mt-1">${item.aZh}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openKwModal(key, event) {
+      if (event) event.stopPropagation();
+      const data = KEYWORDS_MAP[key];
+      if (!data) return;
+      document.getElementById('kw-title').textContent = data.title;
+      document.getElementById('kw-zh').textContent = data.zh;
+      document.getElementById('kw-en').textContent = data.en;
+      document.getElementById('kw-note').textContent = data.note;
+      const speakBtn = document.getElementById('kw-speak-btn');
+      speakBtn.onclick = (e) => speakText(data.title, speakBtn, e);
+      document.getElementById('kw-modal').classList.remove('hidden');
+    }
+
+    function hideKwModal() {
+      document.getElementById('kw-modal').classList.add('hidden');
+    }
+    function closeKwModal(e) {
+      if (e.target.id === 'kw-modal') hideKwModal();
+    }
+
+    // =========================================================================
+    // 6. MODULE 3: READING SKILL SORTER
+    // =========================================================================
+    let selectedSkillId = null;
+    let placedSkills = {}; // { id: 'bad' | 'interesting' }
+
+    function renderSkillSorter() {
+      const pool = document.getElementById('skill-pool');
+      const badItems = document.getElementById('zone-bad-items');
+      const intItems = document.getElementById('zone-interesting-items');
+      badItems.innerHTML = '';
+      intItems.innerHTML = '';
+
+      pool.innerHTML = SKILL_ITEMS.filter(i => !placedSkills[i.id]).map(item => `
+        <button onclick="selectSkillCard('${item.id}')" class="text-left rounded-2xl p-4 border-2 transition-all bg-white shadow-sm hover:-translate-y-0.5 ${selectedSkillId === item.id ? 'border-terracotta ring-4 ring-terracotta/15' : 'border-[#E5DDD0] hover:border-sage'}">
+          <div class="svg-box mb-2 scale-90">${item.svg}</div>
+          <p class="text-xs font-bold text-terracotta">${item.country} <span class="zh-inline">${item.countryZh}</span></p>
+          <p class="font-display font-bold text-sm text-sage-dark mt-0.5">${item.title}</p>
+          <p class="text-xs text-charcoal/70">${item.desc}</p>
+          <p class="zh-text text-xs text-sage-dark mt-0.5">${item.descZh}</p>
+        </button>
+      `).join('');
+
+      SKILL_ITEMS.filter(i => placedSkills[i.id]).forEach(item => {
+        const html = `
+          <div class="pop flex items-center gap-3 bg-white border border-sage/25 rounded-xl p-3 shadow-sm">
+            <span class="text-green-600 font-bold text-base">✓</span>
+            <div class="text-sm">
+              <p class="font-bold text-sage-dark">${item.country}: ${item.title}</p>
+              <p class="text-xs text-charcoal/70">${item.desc} <span class="zh-inline">(${item.descZh})</span></p>
+            </div>
+          </div>`;
+        if (placedSkills[item.id] === 'bad') badItems.innerHTML += html;
+        else intItems.innerHTML += html;
+      });
+    }
+
+    function selectSkillCard(id) {
+      selectedSkillId = id;
+      document.getElementById('skill-feedback').textContent = 'Now click either "Bad Meaning" or "Interesting Meaning" above!';
+      renderSkillSorter();
+    }
+
+    function assignToZone(zone) {
+      const fb = document.getElementById('skill-feedback');
+      if (!selectedSkillId) {
+        fb.textContent = 'Please select a gesture card from the pool first.';
+        fb.className = 'text-center text-sm font-bold min-h-[24px] text-terracotta';
+        return;
+      }
+      const item = SKILL_ITEMS.find(i => i.id === selectedSkillId);
+      if (item.answer === zone) {
+        placedSkills[item.id] = zone;
+        selectedSkillId = null;
+        fb.textContent = `✓ Great job! "${item.title}" goes into ${zone === 'bad' ? 'Bad Meaning' : 'Interesting Meaning'}.`;
+        fb.className = 'text-center text-sm font-bold min-h-[24px] text-sage-dark';
+        if (Object.keys(placedSkills).length === SKILL_ITEMS.length) {
+          fb.textContent = '🎉 All sorted correctly! You mastered Main Idea & Details.';
+        }
+      } else {
+        const zoneEl = document.getElementById(`zone-${zone}`);
+        zoneEl.classList.add('shake');
+        setTimeout(() => zoneEl.classList.remove('shake'), 420);
+        fb.textContent = 'Not quite! Think about whether that gesture caused anger or was just interesting.';
+        fb.className = 'text-center text-sm font-bold min-h-[24px] text-terracotta-dark';
+      }
+      renderSkillSorter();
+    }
+
+    function resetSkillSorter() {
+      selectedSkillId = null;
+      placedSkills = {};
+      document.getElementById('skill-feedback').textContent = '';
+      renderSkillSorter();
+    }
+
+    // =========================================================================
+    // 7. MODULE 4: WORD MATCH & MINI QUIZ
+    // =========================================================================
+    let selectedWord = null;
+    let matchedIds = new Set();
+    let shuffledDefs = [];
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function initMatcher() {
+      shuffledDefs = shuffle(VOCAB_DATA.map(v => ({ id: v.id, enDef: v.enDef, zh: v.zh })));
+      renderMatcher();
+    }
+
+    function renderMatcher() {
+      const wordsEl = document.getElementById('match-words');
+      const defsEl = document.getElementById('match-defs');
+      document.getElementById('match-progress').textContent = `${matchedIds.size} / ${VOCAB_DATA.length}`;
+
+      wordsEl.innerHTML = VOCAB_DATA.map(v => {
+        const isDone = matchedIds.has(v.id);
+        const isSel = selectedWord === v.id;
+        return `
+          <button ${isDone ? 'disabled' : ''} onclick="pickMatchWord('${v.id}')" class="w-full text-left px-4 py-3 rounded-xl border-2 font-bold transition-all flex items-center justify-between ${isDone ? 'bg-sage-light border-sage/30 text-sage-dark/70 opacity-80' : isSel ? 'bg-terracotta-light border-terracotta text-terracotta-dark' : 'bg-white border-[#E5DDD0] text-sage-dark hover:border-sage'}">
+            <div>
+              <span class="font-display text-base">${v.word}</span>
+              <span class="text-xs font-normal text-charcoal/60 ml-1">${v.pos}</span>
+              <p class="zh-text text-xs font-medium text-charcoal/70 mt-0.5">${v.zh}</p>
+            </div>
+            <span>${isDone ? '✓' : '●'}</span>
+          </button>`;
+      }).join('');
+
+      defsEl.innerHTML = shuffledDefs.map(d => {
+        const isDone = matchedIds.has(d.id);
+        return `
+          <button ${isDone ? 'disabled' : ''} id="def-${d.id}" onclick="pickMatchDef('${d.id}')" class="w-full text-left px-4 py-3 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${isDone ? 'bg-sage-light border-sage/30 text-sage-dark/70 opacity-80' : 'bg-white border-[#E5DDD0] text-charcoal hover:border-sage'}">
+            <div>
+              <p class="text-sm font-semibold">${d.enDef}</p>
+              <p class="zh-text text-xs text-sage-dark mt-0.5">${d.zh}</p>
+            </div>
+            <span>${isDone ? '✓' : '○'}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function pickMatchWord(id) {
+      selectedWord = id;
+      document.getElementById('match-feedback').textContent = '';
+      renderMatcher();
+    }
+
+    function pickMatchDef(defId) {
+      const fb = document.getElementById('match-feedback');
+      if (!selectedWord) {
+        fb.textContent = 'Select a word on the left first!';
+        fb.className = 'text-center text-sm font-bold text-terracotta';
+        return;
+      }
+      if (selectedWord === defId) {
+        matchedIds.add(defId);
+        selectedWord = null;
+        fb.textContent = '✓ Matched!';
+        fb.className = 'text-center text-sm font-bold text-sage-dark';
+        if (matchedIds.size === VOCAB_DATA.length) {
+          fb.textContent = '🎉 All 6 words matched! Well done!';
+        }
+        renderMatcher();
+      } else {
+        const btn = document.getElementById(`def-${defId}`);
+        if (btn) {
+          btn.classList.add('shake', 'border-terracotta');
+          setTimeout(() => btn.classList.remove('shake', 'border-terracotta'), 420);
+        }
+        fb.textContent = 'Try again — that definition doesn’t match.';
+        fb.className = 'text-center text-sm font-bold text-terracotta-dark';
+      }
+    }
+
+    function resetMatcher() {
+      selectedWord = null;
+      matchedIds.clear();
+      document.getElementById('match-feedback').textContent = '';
+      initMatcher();
+    }
+
+    // Mini Quiz
+    let quizAnswers = {};
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        if (quizAnswers[q.id] !== undefined && q.options[quizAnswers[q.id]].correct) score++;
+      });
+      document.getElementById('quiz-score').textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+
+      list.innerHTML = QUIZ_DATA.map((q) => {
+        const picked = quizAnswers[q.id];
+        return `
+          <div class="bg-ivory border border-[#E5DDD0] rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold bg-sage-light text-sage-dark px-2.5 py-0.5 rounded-full">Q${q.id}</span>
+              </div>
+              ${q.svg ? `<div class="svg-box mb-2 scale-90">${q.svg}</div>` : ''}
+              <p class="font-display font-bold text-sm sm:text-base text-charcoal">${q.q}</p>
+              <p class="zh-text text-xs text-sage-dark font-medium mt-1">${q.qZh}</p>
+            </div>
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-white border-[#E5DDD0] text-charcoal hover:border-sage';
+                if (picked !== undefined) {
+                  if (opt.correct) cls = 'bg-sage-light border-sage text-sage-dark font-bold';
+                  else if (picked === idx) cls = 'bg-terracotta-light border-terracotta text-terracotta-dark';
+                }
+                return `
+                  <button ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${q.id}, ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-sm transition ${cls}">
+                    <span>${opt.text}</span>
+                    <span class="zh-inline text-xs opacity-80 ml-1">(${opt.zh})</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${picked !== undefined ? `
+              <div class="text-xs bg-white border border-[#EAE3D8] rounded-xl p-2.5 text-charcoal/85">
+                <p class="font-bold text-sage-dark">${q.explain}</p>
+                <p class="zh-text text-charcoal/70 mt-1">${q.explainZh}</p>
+              </div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qId, optIdx) {
+      quizAnswers[qId] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 8. MODULE 5: CULTURE CORNER POSTCARDS
+    // =========================================================================
+    function renderCulture() {
+      const container = document.getElementById('culture-cards');
+      container.innerHTML = CULTURE_DATA.map((c) => `
+        <article class="journal-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer hover:-translate-y-1 transition-all" onclick="this.querySelector('.culture-more').classList.toggle('hidden')">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-sage-light text-sage-dark px-2.5 py-1 rounded-full">${c.badge}</span>
+              <span class="text-xs text-terracotta font-bold">Tap ▾</span>
+            </div>
+            <div class="svg-box my-2">${c.svg}</div>
+            <h3 class="font-display font-bold text-lg text-sage-dark mt-2">${c.title}</h3>
+            <p class="zh-text text-sm font-bold text-terracotta-dark mt-0.5">${c.titleZh}</p>
+            <p class="mt-2 inline-block text-xs bg-terracotta-light text-terracotta-dark px-2.5 py-1 rounded-lg font-semibold">${c.note}</p>
+          </div>
+          <div class="culture-more mt-4 pt-3 border-t border-dashed border-[#DFD6C7] space-y-2 text-sm text-charcoal/85">
+            <p class="leading-relaxed">${c.body}</p>
+            <p class="zh-text text-xs text-sage-dark leading-relaxed">${c.bodyZh}</p>
+            ${c.dialogue ? `<pre class="whitespace-pre-wrap font-sans text-xs bg-sage-light/70 p-2.5 rounded-xl text-sage-dark font-semibold">${c.dialogue}</pre>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocab();
+      renderReading();
+      renderSkillSorter();
+      initMatcher();
+      renderQuiz();
+      renderCulture();
+    });
+  </script>
+</body>
+</html>
